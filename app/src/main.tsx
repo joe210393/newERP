@@ -8,10 +8,12 @@ import "./index.css";
 const root = document.getElementById("root");
 if (!root) throw new Error("找不到根節點");
 
+const basename = import.meta.env.BASE_URL.replace(/\/$/, "");
+
 createRoot(root).render(
   <StrictMode>
     <AppStore>
-      <BrowserRouter>
+      <BrowserRouter basename={basename}>
         <App />
       </BrowserRouter>
     </AppStore>
